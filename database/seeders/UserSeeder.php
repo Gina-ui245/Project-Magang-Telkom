@@ -8,12 +8,15 @@ use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
+    /**
+     * Jalankan seeder untuk tabel users
+     */
     public function run(): void
     {
         DB::table('users')->insert([
-            'name' => 'Admin',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('password123'), // password harus di-hash
+            'name'       => 'Admin',
+            'email'      => 'admin@example.com',
+            'password'   => Hash::make('password123'),
             'created_at' => now(),
             'updated_at' => now(),
         ]);

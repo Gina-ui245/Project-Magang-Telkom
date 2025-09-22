@@ -2,23 +2,23 @@
 
 namespace App\DA;
 
+use Illuminate\Support\Facades\DB;
+
 class LoginModel
 {
-    public static function login_by_token($token)
+    /**
+     * Cari user berdasarkan token
+     *
+     * @param string $token
+     * @return object|null
+     */
+    public static function login_by_token(string $token): ?object
     {
-        // Sementara pakai dummy data untuk testing
-        // Silakan ubah logika ini agar sesuai dengan kebutuhan (misalnya query ke database)
+        // Ambil user dari tabel users berdasarkan api_token
+        $user = DB::table('users')
+            ->where('api_token', $token)
+            ->first();
 
-        if ($token === 'valid_token_123') {
-            return json_encode([
-                'data' => [
-                    'nik' => '1234567890',
-                    'nama' => 'Test User'
-                ]
-            ]);
-        }
-
-        // Jika token tidak valid
-        return null;
+        return $user ?: null; // kalau ada return object user, kalau tidak return null
     }
 }

@@ -17,4 +17,10 @@ class Image extends Model
 
     // Aktifkan timestamps (default true)
     public $timestamps = true;
+
+     // Relasi: gambar milik user
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

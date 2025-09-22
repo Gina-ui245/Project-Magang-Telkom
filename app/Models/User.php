@@ -29,4 +29,10 @@ class User extends Authenticatable
     {
         return $this->password;
     }
+
+    // Relasi: 1 User bisa punya banyak Image
+    public function images()
+    {
+        return $this->hasMany(Image::class, 'user_id');
+    }
 }

@@ -31,19 +31,19 @@
             <label for="email" class="form-label">Email</label>
             <input type="email" id="email" name="email" class="form-control"
                    value="{{ old('email', $user->email) }}" required>
-            @error('email'
+            @error('email')
                 <div class="text-danger mt-1">{{ $message }}</div> 
             @enderror
         </div>
 
         {{-- Password (opsional) --}}
-
         <div class="mb-3"> 
             <label for="password" class="form-label">Password (biarkan kosong jika tidak diubah)</label>
             <input type="password" id="password" name="password" class="form-control"
                    placeholder="Isi jika ingin ubah password">
             @error('password')
                 <div class="text-danger mt-1">{{ $message }}</div>  
+            @enderror
         </div>
 
         {{-- Konfirmasi Password --}}
@@ -57,7 +57,7 @@
         </div>
 
         {{-- Tombol --}}
-        <button type="submit" class="btn btn-primary">Update</bu  tton>
+        <button type="submit" class="btn btn-primary">Update</button>
         <a href="{{ route('user.index') }}" class="btn btn-secondary">Batal</a>
     </form>
 </div>

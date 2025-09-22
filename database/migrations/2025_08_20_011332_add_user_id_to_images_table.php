@@ -12,14 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('images', function (Blueprint $table) {
-            // tambahkan kolom user_id setelah id
             $table->unsignedBigInteger('user_id')->nullable()->after('id');
 
-            // relasi ke tabel users
             $table->foreign('user_id')
                   ->references('id')
                   ->on('users')
-                  ->onDelete('cascade'); // kalau user dihapus, gambarnya ikut terhapus
+                  ->onDelete('cascade');
         });
     }
 
@@ -29,7 +27,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('images', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
+            $table->dropForeign(['user_id']); 
             $table->dropColumn('user_id');
         });
     }

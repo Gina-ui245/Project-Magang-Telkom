@@ -4,6 +4,7 @@
 @section('css')
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 @endsection
 
 @section('content')
@@ -36,8 +37,14 @@
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
 <script type="text/javascript">
     Dropzone.options.imageUpload = {
-        maxFilesize: 1, // MB
-        acceptedFiles: ".jpeg,.jpg,.png,.gif"
+        maxFilesize: 2, // MB
+        acceptedFiles: ".jpeg,.jpg,.png,.gif",
+        success: function(file, response) {
+            console.log("Upload sukses:", response);
+        },
+        error: function(file, response) {
+            console.error("Upload gagal:", response);
+        }
     };
 </script>
 @endsection

@@ -11,9 +11,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Panggil seeder images
+        // Jalankan semua seeder yang diperlukan
         $this->call([
-            ImagesTableSeeder::class,
+            UserSeeder::class,     // seeder untuk data user
+            ImagesTableSeeder::class, // seeder untuk data images
         ]);
     }
 }

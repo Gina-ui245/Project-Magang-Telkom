@@ -18,7 +18,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register.form');
 Route::post('/register', [AuthController::class, 'register'])->name('register');
 
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // ========================
 // ROUTE DOWNLOAD TANPA LOGIN
@@ -41,11 +41,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/user', [UserController::class, 'store'])->name('user.store');
     Route::get('/user/{id}', [UserController::class, 'show'])->name('user.show');
     Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('user.edit');
-    Route::put('/user/{id}', [UserController::class, 'update'])->name('user.update');
+    Route::put('/user/{id}', [UserController::class, 'update'])->name('user.update');  
     Route::delete('/user/{id}', [UserController::class, 'destroy'])->name('user.destroy');
-    Route::get('/images/upload', [ImageController::class, 'create'])->name('images.upload');
-    Route::post('/images/upload', [ImageController::class, 'store'])->name('images.store');
-
+     
     // File Upload
     Route::get('/file/create', [FileController::class, 'create'])->name('file.create');
     Route::post('/file/store', [FileController::class, 'store'])->name('file.store');

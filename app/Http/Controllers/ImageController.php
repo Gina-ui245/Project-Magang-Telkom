@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;  
+namespace App\Http\Controllers;
 
 use App\Models\Image;
 use App\Exports\ImagesExport;
@@ -9,26 +9,20 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ImageController extends Controller
 {
-    /**
-     * Tampilkan semua gambar
-     */
+    // Tampilkan semua gambar
     public function index()
     {
         $images = Image::all();
-        return view('images.index', compact('images'));  
+        return view('images.index', compact('images'));
     }
 
-    /**
-     * Form upload gambar
-     */
+    // Form upload gambar
     public function create()
     {
         return view('images.create');
     }
 
-    /**
-     * Simpan gambar baru
-     */
+    // Simpan gambar baru
     public function store(Request $request)
     {
         $request->validate([
@@ -50,12 +44,22 @@ class ImageController extends Controller
         return back()->withErrors(['image' => 'Failed to upload image.']);
     }
 
-    /**
-     * Export gambar ke Excel
-     */
+    // Export gambar ke Excel
     public function export()
     {
         return Excel::download(new ImagesExport, 'images.xlsx');
     }
+
+    // Hapus gambar
+    public function destroy(Image $image)
+    {
+        // Hapus file fisik jika ada
+        if (file_exists(storage_path('app/public/' . $image->path))) {
+            unlink(storage_path('app/public/' . $image->path));
+        }
+
+        $image->delete();
+
+        return redirect()->route('images.index')->with('success', 'Image deleted successfully.');
+    }
 }
- 

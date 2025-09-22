@@ -36,7 +36,7 @@
         <div class="mb-3">
             <label class="form-label">Password</label>
             <input type="password" name="password" class="form-control"
-                   {{ isset($user) ? '' : 'required' }}>
+                   @if(!isset($user)) required @endif>
             @error('password') 
                 <div class="text-danger">{{ $message }}</div> 
             @enderror
@@ -46,7 +46,10 @@
         <div class="mb-3">
             <label class="form-label">Konfirmasi Password</label>
             <input type="password" name="password_confirmation" class="form-control"
-                   {{ isset($user) ? '' : 'required' }}>
+                   @if(!isset($user)) required @endif>
+            @error('password_confirmation') 
+                <div class="text-danger">{{ $message }}</div> 
+            @enderror
         </div>
 
         {{-- Tombol --}}

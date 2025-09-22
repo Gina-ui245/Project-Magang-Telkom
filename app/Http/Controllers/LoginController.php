@@ -22,25 +22,28 @@ class LoginController extends Controller
      */
     public function login(Request $request)
     {
+        // Validasi input
         $credentials = $request->validate([
             'email'    => ['required', 'email'],
-            'password' => ['required'],
+            'password' => ['required', 'string'],
         ]);
 
         // Cari user berdasarkan email
         $user = User::where('email', $credentials['email'])->first();
 
+        // Cek password tanpa hash
         if ($user && $user->password === $credentials['password']) {
-            // Pakai Auth::login untuk manual login
-            Auth::login($user);
-
+            Auth::login($user); // Login manual
             $request->session()->regenerate();
-            return redirect()->intended('/');
+
+            // redirect ke dashboard atau /
+            return redirect()->intended(route('dashboard')); 
         }
 
+        // Jika gagal login
         return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ]);
+            'login' => 'Email atau password salah.',
+        ])->onlyInput('email');
     }
 
     /**
@@ -51,6 +54,7 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/login');
+
+        return redirect()->route('login');
     }
 }

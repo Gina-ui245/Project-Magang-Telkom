@@ -12,13 +12,8 @@
     @endif
 
     <div class="mb-3">
-    <a href="{{ route('user.create') }}" class="btn btn-primary">
-        Tambah Pengguna
-    </a>
-    <a href="{{ route('images.upload') }}" class="btn btn-success ms-2">
-        Upload Gambar
-    </a>
-</div>
+        <a href="{{ route('user.create') }}" class="btn btn-success">Tambah Pengguna</a>
+    </div>
 
     {{-- Tabel daftar user --}}
     <table class="table table-bordered table-striped">
@@ -37,15 +32,9 @@
                     <td>{{ $index + 1 }}</td>
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
-                   <td>
-                    <div class="d-flex justify-content-between align-items-center">
-                            <span id="password-{{ $user->id }}">••••••</span>
-                            <button type="button" 
-                                    class="btn btn-sm btn-secondary ms-2"
-                                    onclick="togglePassword({{ $user->id }}, '{{ $user->password }}')">
-                                Lihat
-                            </button>
-                        </div>
+                    <td>
+                        {{-- Demi keamanan jangan tampilkan password asli --}}
+                        ••••••
                     </td>
                     <td class="text-center">
                         <a href="{{ route('user.show', $user->id) }}" class="btn btn-info btn-sm">Detail</a>
@@ -69,5 +58,4 @@
         </tbody>
     </table>
 </div>
-</script>
 @endsection

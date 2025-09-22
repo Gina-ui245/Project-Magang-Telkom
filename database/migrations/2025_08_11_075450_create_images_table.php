@@ -9,9 +9,9 @@ return new class extends Migration {
     {
         Schema::create('images', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
-            $table->string('path');
-            $table->string('gambar');
+            $table->string('nama'); // nama gambar / keterangan
+            $table->string('filename'); // nama file
+            $table->text('path'); // lokasi/URL file (bisa panjang)
             $table->timestamps();
         });
     }

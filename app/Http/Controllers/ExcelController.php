@@ -8,16 +8,13 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 
 class ExcelController extends Controller
 {
-    /**
-     * Edit template Excel, ganti data & sisipkan gambar
-     */
     public function editTemplate()
     {
         // === 1. Load Template Excel ===
         $templatePath = storage_path('app/template.xlsx');
         if (!file_exists($templatePath)) {
             return response()->json([
-                'status' => 'error',
+                'status'  => 'error',
                 'message' => "Template Excel tidak ditemukan di: {$templatePath}"
             ], 404);
         }
@@ -29,7 +26,7 @@ class ExcelController extends Controller
         $sheet->setCellValue('B2', 'Data Baru dari Laravel');
         $sheet->setCellValue('B3', 'Tanggal: ' . now()->format('d-m-Y'));
 
-        // === 3. Sisipkan gambar di kolom tertentu ===
+        // === 3. Sisipkan gambar (jika ada) ===
         $imagePath = public_path('images/sample.png');
         if (file_exists($imagePath)) {
             $drawing = new Drawing();
@@ -37,16 +34,16 @@ class ExcelController extends Controller
             $drawing->setDescription('Gambar Sample');
             $drawing->setPath($imagePath);
             $drawing->setCoordinates('C3');
-            $drawing->setHeight(80);
+            $drawing->setHeight(80); // opsional: $drawing->setWidth(120);
             $drawing->setWorksheet($sheet);
         }
 
-        // === 4. Simpan hasil sementara di storage ===
+        // === 4. Simpan hasil sementara ===
         $hasilPath = storage_path('app/hasil.xlsx');
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
         $writer->save($hasilPath);
 
-        // === 5. Download hasilnya & hapus file sementara ===
+        // === 5. Download & hapus file sementara ===
         return response()->download($hasilPath)->deleteFileAfterSend(true);
     }
 }

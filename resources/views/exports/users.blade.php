@@ -1,4 +1,4 @@
-<table>
+<table class="table table-bordered">
     <thead>
         <tr>
             <th>ID</th>
@@ -11,9 +11,9 @@
         @foreach($users as $user)
         <tr>
             <td>{{ $user->id }}</td>
-            <td>{{ $user->username }}</td>
+            <td>{{ $user->name }}</td> {{-- perbaikan dari username -> name --}}
             <td>{{ $user->email }}</td>
-            <td>{{ $user->password }}</td>
+            <td>******</td> {{-- jangan tampilkan password asli --}}
         </tr>
         @endforeach
     </tbody>
